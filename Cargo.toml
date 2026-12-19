@@ -1,0 +1,12 @@
+[package]
+name = "mini-agent"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+description = "A small coding agent for the terminal, built with Freyja"
+license = "MIT"
+
+[dependencies]
+freyja = { git = "https://github.com/rizukirr/Freyja", tag = "v0.10.0" }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "process", "signal", "sync", "time"] }
+serde_json = "1"
