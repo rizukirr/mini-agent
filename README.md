@@ -6,10 +6,14 @@ A small coding agent for the terminal, written in Rust with [Freyja](https://git
 
 You need Rust 1.88 or later, on Linux or macOS.
 
+It talks to a [llama.cpp](https://github.com/ggml-org/llama.cpp) server on your machine. Start one on port 8080 with the model you want, and leave it running:
+
 ```bash
+llama-server -m your-model.gguf --port 8080
 cargo install --path .
-export ANTHROPIC_API_KEY="your key"
 ```
+
+The model needs to support tool calls. llama-server answers with the model it loaded, whatever name the request carries.
 
 ## Use
 
@@ -36,14 +40,13 @@ If the project has an `AGENTS.md`, its rules are added to the instructions.
 
 ## Use another provider
 
-Change the line in `src/main.rs` that makes the client, and import `Dialect` and `EndpointConfig`:
+Change the line in `src/main.rs` that makes the client, and import `Dialect`:
 
 ```rust
-let client = Client::new(
-    EndpointConfig::new(Dialect::OpenAiChat, "DeepSeek", "https://api.deepseek.com/v1")
-        .default_model("deepseek-chat"),
-    std::env::var("DEEPSEEK_API_KEY")?,
-);
+let client = Client::new(Dialect::OpenAIChat, "https://api.deepseek.com/v1")
+    .api_key(std::env::var("DEEPSEEK_API_KEY")?)
+    .label("DeepSeek")
+    .default_model("deepseek-chat");
 ```
 
 ## Know the limits

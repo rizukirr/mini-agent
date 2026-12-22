@@ -214,9 +214,9 @@ dependencies = [
 
 [[package]]
 name = "freyja"
-version = "0.10.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "0376516df632142002aad724271583d14183107d26e5bec49617d77c9b0fc5c7"
+checksum = "634a94dbd2bc63927bf825b88ba79acfb47644de0f36110b5774eee4002eb4ac"
 dependencies = [
  "base64",
  "freyja-macros",
@@ -229,9 +229,9 @@ dependencies = [
 
 [[package]]
 name = "freyja-macros"
-version = "0.10.0"
+version = "0.13.0"
 source = "registry+https://github.com/rust-lang/crates.io-index"
-checksum = "5d698f6cd71fd0b24284bd56bb34f1b8597e8654ec6fd42060fef706709fdda0"
+checksum = "9ecd9d2888d4b338ee41a18d118aeb94496d47febdc88725e3a3db07872c874f"
 dependencies = [
  "proc-macro2",
  "quote",

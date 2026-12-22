@@ -1,8 +1,8 @@
 mod tools;
 
 use freyja::{
-    Agent, AgentEvent, Cancel, Client, Context, Conversation, Decision, EndpointPreset, Error,
-    Inbox, JsonlStorage, Retry, Run, StopReason, StreamEvent, Summarizer, ToolCall,
+    Agent, AgentEvent, Cancel, Client, Context, Conversation, Decision, Dialect, Error, Inbox,
+    JsonlStorage, Retry, Run, StopReason, StreamEvent, Summarizer, ToolCall,
 };
 use std::collections::HashMap;
 use std::io::Write;
@@ -17,7 +17,10 @@ const PROMPT: &str = "You are a coding agent working in the user's project folde
 
 #[tokio::main]
 async fn main() -> Result<(), Box<dyn std::error::Error + Send + Sync>> {
-    let client = Client::from_env(EndpointPreset::Anthropic)?;
+    let client = Client::new(Dialect::OpenAIChat, "http://localhost:8080/v1")
+        .api_key("none")
+        .label("llama.cpp")
+        .default_model("local");
     std::fs::create_dir_all(".mini-agent")?;
     let storage = JsonlStorage::open(".mini-agent/session.jsonl")?;
     let mut chat = build_agent(client).conversation(storage);

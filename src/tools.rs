@@ -23,9 +23,8 @@ fn inside(path: &str) -> Result<PathBuf, String> {
     }
 }
 
-#[tool(
-    description = "Lists a folder of the project. Use \".\" for the top folder. Folders end with /"
-)]
+/// Lists a folder of the project. Use "." for the top folder. Folders end with /
+#[tool]
 pub fn list_files(path: String) -> Result<String, String> {
     let entries = std::fs::read_dir(inside(&path)?).map_err(|error| error.to_string())?;
     let mut names: Vec<String> = entries
@@ -43,14 +42,14 @@ pub fn list_files(path: String) -> Result<String, String> {
     Ok(names.join("\n"))
 }
 
-#[tool(description = "Reads a text file of the project")]
+/// Reads a text file of the project
+#[tool]
 pub fn read_file(path: String) -> Result<String, String> {
     std::fs::read_to_string(inside(&path)?).map_err(|error| error.to_string())
 }
 
-#[tool(
-    description = "Replaces `old_text` with `new_text` in a file. `old_text` must appear exactly once, so include enough lines around it. To create a file, pass an empty `old_text`"
-)]
+/// Replaces `old_text` with `new_text` in a file. `old_text` must appear exactly once, so include enough lines around it. To create a file, pass an empty `old_text`
+#[tool]
 pub fn edit_file(path: String, old_text: String, new_text: String) -> Result<String, String> {
     let file = inside(&path)?;
     let text = if old_text.is_empty() {
@@ -76,9 +75,8 @@ pub fn edit_file(path: String, old_text: String, new_text: String) -> Result<Str
     Ok(format!("saved {path}"))
 }
 
-#[tool(
-    description = "Runs a shell command in the project folder and returns its output. Stops after two minutes. Use the other tools to list, read and edit files"
-)]
+/// Runs a shell command in the project folder and returns its output. Stops after two minutes. Use the other tools to list, read and edit files
+#[tool]
 pub async fn run_command(command: String) -> Result<String, String> {
     let child = tokio::process::Command::new("sh")
         .args(["-c", &command])
