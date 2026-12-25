@@ -1,6 +1,6 @@
 # mini-agent
 
-A small coding agent for the terminal, written in Rust with [Freyja](https://github.com/rizukirr/Freyja). It reads and edits files in your project and runs commands, and it asks you before every edit and every command. It is about 320 lines, meant to be read and changed.
+A small coding agent for the terminal, written in Rust with [Freyja](https://github.com/rizukirr/Freyja). It reads and edits files in your project and runs commands, and it asks you before every edit and every command. It is about 380 lines, meant to be read and changed.
 
 ## Install
 
@@ -40,14 +40,28 @@ If the project has an `AGENTS.md`, its rules are added to the instructions.
 
 ## Use another provider
 
-Change the line in `src/main.rs` that makes the client, and import `Dialect`:
+Change the client in `src/provider.rs`:
 
 ```rust
-let client = Client::new(Dialect::OpenAIChat, "https://api.deepseek.com/v1")
-    .api_key(std::env::var("DEEPSEEK_API_KEY")?)
+Client::new(Dialect::OpenAIChat, "https://api.deepseek.com/v1")
+    .api_key(std::env::var("DEEPSEEK_API_KEY").expect("DEEPSEEK_API_KEY is not set"))
     .label("DeepSeek")
-    .default_model("deepseek-chat");
+    .default_model("deepseek-chat")
 ```
+
+## Find your way around
+
+| File | What it holds |
+|---|---|
+| `src/main.rs` | Startup: connects the pieces below |
+| `src/provider.rs` | The model the agent talks to |
+| `src/agent.rs` | The agent's instructions, tools and limits |
+| `src/chat.rs` | The conversation loop |
+| `src/approval.rs` | Which calls need your permission, and how it asks |
+| `src/terminal.rs` | Keyboard input and printed output |
+| `src/tools/` | The tools: file access, commands, and the project folder check |
+
+To add a tool, write it in `src/tools/`, export it from `src/tools/mod.rs`, and register it in `src/agent.rs`. It asks for approval unless you list it in `needs_approval` in `src/approval.rs`.
 
 ## Know the limits
 
